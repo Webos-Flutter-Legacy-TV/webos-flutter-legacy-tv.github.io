@@ -40,7 +40,7 @@
         </tbody>
       </table>
     </div>
-    <div class="note">Emulator limits, not package failures: Beanjar plays MP4 but no DASH or HLS (so DRM can't be checked there), and some boards' audio stand-in doesn't play network MP3. Full results: <a href="https://github.com/Webos-Flutter-Legacy-TV/flutter-webos/blob/main/legacy-webos/README.md#emulator-results-beanjar-all-releases">legacy-webos README</a>.</div>
+    <div class="note">Emulator limits, not package failures: in Beanjar only the first video player after a VM boot works, so streams were checked one per boot. Clear DASH and HLS play that way; Widevine does not (no Widevine in the emulator). Most boards' media stand-in can't decode MP3. Two plugin issues came out of the same runs: audioplayers_soloud stops URL downloads after 10&nbsp;seconds, and audioplayers doesn't report media errors (the player stays &ldquo;playing&rdquo;). Full results: <a href="https://github.com/Webos-Flutter-Legacy-TV/flutter-webos/blob/main/legacy-webos/README.md#emulator-results-beanjar-all-releases">legacy-webos README</a>.</div>
     <div class="note">Tested your TV? <a href="https://github.com/Webos-Flutter-Legacy-TV/flutter-webos/issues/new?template=tv_compat_report.yml">Send a TV compatibility report</a> and this table gets updated.</div>
   </div>
 </section>
