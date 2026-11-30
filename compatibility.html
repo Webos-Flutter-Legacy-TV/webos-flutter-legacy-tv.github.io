@@ -23,22 +23,24 @@
   <div class="wrap">
     <h2>webOS releases</h2>
     <p class="sub">The firmware check looks up every system library and function that LG's engine, embedder and plugins use, in one firmware image per
-      release (webosbrew symbol inventory 0.10.0, October 2026). It can't see kernel, Wayland or GPU driver behaviour, so only a real TV can verify a release.</p>
+      release (webosbrew symbol inventory 0.10.0, October 2026). On 30 November 2026 every test app was also run on 14 <a href="https://beanjar.webosbrew.org/">Beanjar</a> virtual TVs, webOS&nbsp;1.4 to 11.2:
+      LG's own firmware in QEMU, with stand-ins for the TV's media, GPU and remote. That checks the firmware's libraries, services and compositor, but not the TV's own kernel or GPU driver, so only a real TV can verify a release.</p>
     <div class="table">
       <table>
         <thead><tr><th>webOS</th><th>Status</th><th>Missing on that firmware</th><th>Widevine CDM</th></tr></thead>
         <tbody>
           <tr><td>26 (11.2)</td><td><span class="pill ok">LG's target</span></td><td>Nothing</td><td>17.1</td></tr>
-          <tr><td>22&ndash;25 (7.4&ndash;10.2)</td><td><span class="pill warn">Expected to work</span></td><td>Nothing</td><td>16.4 / 17.1</td></tr>
+          <tr><td>22&ndash;25 (7.4&ndash;10.2)</td><td><span class="pill ok">Runs in the emulator</span></td><td>Nothing. All test apps pass in the emulator on 7.4.0, 8.3.0, 9.2.4 and 10.3.1, and on 11.2.0</td><td>16.4 / 17.1</td></tr>
           <tr><td>6 (6.4)</td><td><span class="pill ok">Verified on 6.5.3</span></td><td>Nothing</td><td>16.3</td></tr>
-          <tr><td>5 (5.3.1)</td><td><span class="pill warn">Likely works</span></td><td>Nothing (<code>NDL_MediaSetPlayer</code> shimmed: one player at a time)</td><td>15.1</td></tr>
-          <tr><td>4 (4.4.2, 4.10)</td><td><span class="pill warn">Opt-in, untested</span></td><td>Nothing when packaged with <code>COMPAT_WEBOS4=1</code> (bundles libsystemd, libopus where a plugin uses it, a curl forwarder and the <code>wl_webos_foreign</code> protocol). CI checks every test app against this firmware on each change. No video placement. <a href="https://github.com/Webos-Flutter-Legacy-TV/flutter-webos/issues/2">Needs a TV report</a></td><td>&ndash; / 14.0</td></tr>
-          <tr><td>3 (3.4, 3.9)</td><td><span class="pill warn">Opt-in, untested</span></td><td>Nothing when packaged with <code>COMPAT_WEBOS3=1</code>: on top of the webOS&nbsp;4 extras it bundles a Luna C++ library built from webOS OSE, a compatibility library (string localisation, Luna, JSON and SQLite functions), and udev and libwebp where plugins use them. CI checks every test app against this firmware. The package also ran correctly on webOS&nbsp;6.5.3. No video placement; accessibility labels stay untranslated. <a href="https://github.com/Webos-Flutter-Legacy-TV/flutter-webos/issues/new?template=tv_compat_report.yml">Needs a TV report</a></td><td>&ndash;</td></tr>
-          <tr><td>2 (2.2)</td><td><span class="pill warn">Opt-in, partial</span></td><td>With <code>COMPAT_WEBOS3=1</code>, apps without media or image plugins: nothing (the Wayland shim covers the much older libwayland). Media and image plugins need a newer JSON library (pbnjson) bundled, which is not done yet</td><td>&ndash;</td></tr>
-          <tr><td>1 (1.2, 1.4)</td><td><span class="pill no">Highest risk</span></td><td>As webOS 2, plus older Wayland, Luna and logging APIs and more webOS display protocols</td><td>&ndash;</td></tr>
+          <tr><td>5 (5.3.1)</td><td><span class="pill ok">Runs in the emulator</span></td><td>Nothing (<code>NDL_MediaSetPlayer</code> shimmed: one player at a time). Every check the emulator can test passes on 5.6.2</td><td>15.1</td></tr>
+          <tr><td>4 (4.4.2, 4.10)</td><td><span class="pill warn">Opt-in, no video yet</span></td><td>Nothing when packaged with <code>COMPAT_WEBOS4=1</code> (bundles libsystemd, libopus where a plugin uses it, a curl forwarder and the <code>wl_webos_foreign</code> protocol). CI checks every test app against this firmware on each change. In the emulator (4.4.3, 4.10.2) everything passes except video: creating a video player crashes the app, because the compositor has no exported windows. Without the switch the app does not start. <a href="https://github.com/Webos-Flutter-Legacy-TV/flutter-webos/issues/2">Needs a TV report</a></td><td>&ndash; / 14.0</td></tr>
+          <tr><td>3 (3.4, 3.9)</td><td><span class="pill warn">Opt-in, no video yet</span></td><td>Nothing when packaged with <code>COMPAT_WEBOS3=1</code>: on top of the webOS&nbsp;4 extras it bundles a Luna C++ library built from webOS OSE, a compatibility library (string localisation, Luna, JSON and SQLite functions), and udev and libwebp where plugins use them. CI checks every test app against this firmware. The package also ran correctly on webOS&nbsp;6.5.3. In the emulator (3.4.3, 3.9.3) apps start and draw, and remote keys and Back work; video players crash as on webOS&nbsp;4, and webos_app_manager and url_launcher fail (webOS&nbsp;3 has only the older app manager service name). Accessibility labels stay untranslated. <a href="https://github.com/Webos-Flutter-Legacy-TV/flutter-webos/issues/new?template=tv_compat_report.yml">Needs a TV report</a></td><td>&ndash;</td></tr>
+          <tr><td>2 (2.2)</td><td><span class="pill no">Hangs at startup</span></td><td>With <code>COMPAT_WEBOS3=1</code>, apps without media or image plugins pass the firmware check (the Wayland shim covers the much older libwayland). In the emulator the app loads every library, then hangs before it draws. Media and image plugins also need a newer JSON library (pbnjson) bundled, which is not done yet</td><td>&ndash;</td></tr>
+          <tr><td>1 (1.2, 1.4)</td><td><span class="pill no">Does not start</span></td><td>As webOS 2, plus older Wayland, Luna and logging APIs and more webOS display protocols. In the emulator the app stops at a missing Luna function (<code>LSCallCancelNotificationAdd</code>)</td><td>&ndash;</td></tr>
         </tbody>
       </table>
     </div>
+    <div class="note">Emulator limits, not package failures: Beanjar plays MP4 but no DASH or HLS (so DRM can't be checked there), and some boards' audio stand-in doesn't play network MP3. Full results: <a href="https://github.com/Webos-Flutter-Legacy-TV/flutter-webos/blob/main/legacy-webos/README.md#emulator-results-beanjar-all-releases">legacy-webos README</a>.</div>
     <div class="note">Tested your TV? <a href="https://github.com/Webos-Flutter-Legacy-TV/flutter-webos/issues/new?template=tv_compat_report.yml">Send a TV compatibility report</a> and this table gets updated.</div>
   </div>
 </section>
@@ -132,7 +134,7 @@
           <tr><td>Video</td><td>Media server, exported windows</td><td><span class="pill warn">Limits</span> One visible video at a time; resumes 4&ndash;7&nbsp;s after a seek</td></tr>
           <tr><td>PlayReady</td><td>Licence URL</td><td><span class="pill ok">Works</span> Translated to the older DRM service</td></tr>
           <tr><td>Widevine</td><td>Built into the media server (L1)</td><td><span class="pill warn">Opt-in</span> Experimental hardware route (L1, up to 4K, HDR10, Dolby Vision, Atmos); video decrypted only in the TV's secure hardware. Research only: unlicensed by Google and LG, not for published apps. No HLS or in-stream subtitles; outside the CDM's terms</td></tr>
-          <tr><td>Releases</td><td>26</td><td><span class="pill warn">Partly checked</span> 6.5.3 on a TV; 22&ndash;25 and 5 by firmware check; 3 and 4 opt-in without video</td></tr>
+          <tr><td>Releases</td><td>26</td><td><span class="pill warn">Partly checked</span> 6.5.3 on a TV; 5.6 to 11.2 in an emulator; 3 and 4 opt-in, without video for now</td></tr>
           <tr><td>LG Content Store</td><td>Normal route</td><td><span class="pill warn">Unknown</span> No legacy package submitted yet</td></tr>
         </tbody>
       </table>

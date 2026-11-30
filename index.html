@@ -74,19 +74,19 @@
 <section>
   <div class="wrap">
     <h2>Where it runs</h2>
-    <p class="sub">webOS&nbsp;6 has been tested on a real TV. Other releases were checked against firmware symbol data.</p>
+    <p class="sub">webOS&nbsp;6 has been tested on a real TV. webOS&nbsp;1 to 26 were also run in the Beanjar emulator (LG's firmware in a virtual machine).</p>
     <div class="table">
       <table>
         <thead><tr><th>webOS</th><th>Status</th><th>Notes</th></tr></thead>
         <tbody>
           <tr><td>26</td><td><span class="pill ok">LG's target</span></td><td>Use LG's SDK as is.</td></tr>
-          <tr><td>22&ndash;25</td><td><span class="pill warn">Expected to work</span></td><td>Firmware check passes; not yet run on a TV.</td></tr>
+          <tr><td>22&ndash;25</td><td><span class="pill ok">Runs in the emulator</span></td><td>All test apps pass in the emulator; not yet run on a TV.</td></tr>
           <tr><td>6</td><td><span class="pill ok">Verified</span></td><td>webOS 6.5.3 (OLED C1, 2021).</td></tr>
-          <tr><td>5</td><td><span class="pill warn">Likely works</span></td><td>One media function shimmed.</td></tr>
-          <tr><td>4</td><td><span class="pill warn">Opt-in, untested</span></td><td>Firmware check passes with <code>COMPAT_WEBOS4=1</code>; no video placement.</td></tr>
-          <tr><td>3</td><td><span class="pill warn">Opt-in, untested</span></td><td>Firmware check passes with <code>COMPAT_WEBOS3=1</code> for every test app; no video placement.</td></tr>
-          <tr><td>2</td><td><span class="pill warn">Opt-in, partial</span></td><td>Same <code>COMPAT_WEBOS3=1</code> package: apps without media or image plugins pass the firmware check.</td></tr>
-          <tr><td>1</td><td><span class="pill no">Needs work</span></td><td>Older Wayland, Luna and logging APIs; see compatibility.</td></tr>
+          <tr><td>5</td><td><span class="pill ok">Runs in the emulator</span></td><td>Every emulator check passes on 5.6.2; one media function shimmed.</td></tr>
+          <tr><td>4</td><td><span class="pill warn">Opt-in, no video yet</span></td><td>Runs in the emulator with <code>COMPAT_WEBOS4=1</code>; video players crash the app for now.</td></tr>
+          <tr><td>3</td><td><span class="pill warn">Opt-in, no video yet</span></td><td>Runs in the emulator with <code>COMPAT_WEBOS3=1</code>; video crashes, app manager and url_launcher fail for now.</td></tr>
+          <tr><td>2</td><td><span class="pill no">Needs work</span></td><td>Same <code>COMPAT_WEBOS3=1</code> package hangs at startup in the emulator.</td></tr>
+          <tr><td>1</td><td><span class="pill no">Needs work</span></td><td>Does not start in the emulator: a missing Luna function; see compatibility.</td></tr>
         </tbody>
       </table>
     </div>
